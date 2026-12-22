@@ -31,7 +31,7 @@ API_GROUPS = (
     )),
     ("data", "Profiles and trajectories", "Load simulation files or arrays, then compute, store, or inspect densities.",
      "trajectories.html", "Trajectory guide", (
-        ("panda_md.phase_field_profile", "Read JPhaseField mass-density snapshots and build slit-pore density profiles.", ""),
+        ("panda_md.phase_field_profile", "Build slit-pore profiles from mass-density snapshots.", ""),
         ("panda_md.load_trajectory", "Open a topology and one or more trajectory files through MDAnalysis. Requires the md extra. Additional options go to MDAnalysis.Universe.", ""),
         ("panda_md.ArrayTrajectory", "In-memory trajectory. Supply particle positions and box lengths in nm, and frame times in ps.",
          "select times_ps frame_indices frames"),
