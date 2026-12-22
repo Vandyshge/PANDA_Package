@@ -6,7 +6,7 @@
 <meta name="description" content="Use the full angle history to show which frames contribute to the reported fit.">
 <title>Trajectory averaging · PANDA Documentation</title>
 <link rel="stylesheet" href="panda-theme.css?v=0d0c918088">
-<script src="search-index.js?v=f31a438009" defer></script><script src="site.js?v=f8e95ec516" defer></script>
+<script src="search-index.js?v=15be4719f1" defer></script><script src="site.js?v=f00358a2fb" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -15,11 +15,11 @@
 <nav class="header-links" aria-label="Main navigation"><a href="index.html">Overview</a><a href="quickstart.html">Getting started</a><a href="geometries.html" aria-current="true">User guide</a><a href="api.html">Python API</a><a href="citation.html">Citation</a></nav>
 <div class="actions">
 <button class="search-toggle" type="button" aria-haspopup="dialog">Search <kbd>Ctrl K</kbd></button>
-<a class="source" href="https://github.com/Ilya-Garanov-WorkingAcc/PANDA_2.0">Package source ↗</a>
+<a class="source" href="https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package">Package source ↗</a>
 <button class="mobile menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
 </div></header>
 <div class="layout">
-<aside class="side" id="sidebar"><nav aria-label="Documentation"><p>Start here</p><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quickstart.html">Quick start</a><p>User guide</p><details class="nav-branch"><summary>Pores and shapes</summary><div class="nav-children"><a href="geometries.html">Section overview</a><a href="shape-gallery.html">3D shape gallery</a><a href="triangle-example.html">Triangular filament</a></div></details><details class="nav-branch" open><summary>From a trajectory</summary><div class="nav-children"><a href="trajectories.html">Section overview</a><a href="trajectory-gromacs.html">GROMACS</a><a href="trajectory-lammps.html">LAMMPS</a><a href="trajectory-averaging.html" aria-current="page">Trajectory averaging</a><a href="block-example.html">Fit saved blocks</a></div></details><details class="nav-branch"><summary>Fitting and interpretation</summary><div class="nav-children"><a href="fitting.html">Section overview</a><a href="validation.html">Angle recovery</a><a href="plotting-examples.html">Plotting examples</a></div></details><a href="cli.html">Command line</a><p>Reference</p><a href="api.html">Python API</a><a href="citation.html">Citing PANDA</a></nav></aside>
+<aside class="side" id="sidebar"><nav aria-label="Documentation"><p>Start here</p><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="quickstart.html">Quick start</a><p>User guide</p><details class="nav-branch"><summary>Pores and shapes</summary><div class="nav-children"><a href="geometries.html">Section overview</a><a href="shape-gallery.html">3D shape gallery</a><a href="triangle-example.html">Triangular filament</a></div></details><details class="nav-branch" open><summary>From a trajectory</summary><div class="nav-children"><a href="trajectories.html">Section overview</a><a href="trajectory-gromacs.html">GROMACS</a><a href="trajectory-lammps.html">LAMMPS</a><a href="trajectory-averaging.html" aria-current="page">Trajectory averaging</a><a href="block-example.html">Fit saved blocks</a><a href="phase-field.html">From JPhaseField snapshots</a></div></details><details class="nav-branch"><summary>Fitting and interpretation</summary><div class="nav-children"><a href="fitting.html">Section overview</a><a href="validation.html">Angle recovery</a><a href="plotting-examples.html">Plotting examples</a></div></details><a href="cli.html">Command line</a><p>Reference</p><a href="api.html">Python API</a><a href="citation.html">Citing PANDA</a></nav></aside>
 <main id="main"><p class="crumb">Documentation / User guide / Trajectory averaging</p><h1>Trajectory averaging</h1><p class="lead">Use the full angle history to show which frames contribute to the reported fit.</p><section><h2 id="full-trajectory-and-averaging-window">Full trajectory and averaging window</h2>
 <p>Panel (a) shows the density map centered on the roll axis and the slit midplane. Panel (b) shows the density profile and its fit, with the slit midplane at <em>z/H</em> = 0. Both panels use the same 2–10 ns averaging window.</p>
 <p>Panel (c) shows all twenty 0.5 ns blocks across 0–10 ns. Open markers show the four early blocks. Green shading begins at 2 ns, and the horizontal dashed line gives the angle from fitting the averaged profile.</p>
@@ -51,7 +51,7 @@ MAP_COLORS = LinearSegmentedColormap.from_list(
         profile_ax = fig.add_axes([<span class="syntax-number">0.14</span>, <span class="syntax-number">0.35</span>, <span class="syntax-number">0.80</span>, <span class="syntax-number">0.185</span>])
         block_ax = fig.add_axes([<span class="syntax-number">0.14</span>, <span class="syntax-number">0.09</span>, <span class="syntax-number">0.80</span>, <span class="syntax-number">0.185</span>])
         <span class="syntax-keyword">for</span> index, ax <span class="syntax-keyword">in</span> <span class="syntax-builtin">enumerate</span>((map_ax, profile_ax, block_ax)):
-            ax.text(<span class="syntax-number">0</span>, <span class="syntax-number">1.025</span>, <span class="syntax-string">f&quot;({chr(97 + index)})&quot;</span>, transform=ax.transAxes, va=<span class="syntax-string">&quot;bottom&quot;</span>)
+            ax.text(<span class="syntax-number">0</span>, <span class="syntax-number">1.025</span>, <span class="syntax-string">f&quot;</span><span class="syntax-string">(</span>{<span class="syntax-builtin">chr</span>(<span class="syntax-number">97</span> + index)}<span class="syntax-string">)</span><span class="syntax-string">&quot;</span>, transform=ax.transAxes, va=<span class="syntax-string">&quot;bottom&quot;</span>)
 
         mesh = map_ax.pcolormesh(
             density.length_edges_nm / width, density.height_edges_nm / width,
@@ -78,7 +78,7 @@ MAP_COLORS = LinearSegmentedColormap.from_list(
 
         start, end = window / <span class="syntax-number">1000</span>
         midpoint_ns = midpoint / <span class="syntax-number">1000</span>
-        block_ax.axvspan(start, end, color=<span class="syntax-string">&quot;#e7f0df&quot;</span>, label=<span class="syntax-string">f&quot;Average: {start:g}–{end:g} ns&quot;</span>)
+        block_ax.axvspan(start, end, color=<span class="syntax-string">&quot;#e7f0df&quot;</span>, label=<span class="syntax-string">f&quot;</span><span class="syntax-string">Average: </span>{start:<span class="syntax-string">g</span>}<span class="syntax-string">–</span>{end:<span class="syntax-string">g</span>}<span class="syntax-string"> ns</span><span class="syntax-string">&quot;</span>)
         block_ax.axvline(start, color=GREEN, linestyle=<span class="syntax-string">&quot;:&quot;</span>, linewidth=<span class="syntax-number">1</span>)
         block_ax.plot(midpoint_ns, angles, color=<span class="syntax-string">&quot;#a4aca5&quot;</span>, linewidth=<span class="syntax-number">0.9</span>)
         block_ax.plot(midpoint_ns[~included], angles[~included], <span class="syntax-string">&quot;o&quot;</span>, ms=<span class="syntax-number">4</span>, mfc=<span class="syntax-string">&quot;white&quot;</span>, mec=<span class="syntax-string">&quot;#687870&quot;</span>)
@@ -116,15 +116,15 @@ MAP_COLORS = LinearSegmentedColormap.from_list(
     angles = blocks.values(<span class="syntax-string">&quot;theta&quot;</span>)
     included = (blocks.block_start_ps &gt;= average_start) &amp; (blocks.block_stop_ps &lt;= average_end)
 
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Pore width = {pore.width_nm:.3f} nm&quot;</span>)
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Trajectory = {first_ps:g} to {last_ps:g} ps&quot;</span>)
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Averaging window = {average_start:g} to {average_end:g} ps&quot;</span>)
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Blocks plotted = {len(angles)}&quot;</span>)
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Full blocks inside averaging window = {np.count_nonzero(included)}&quot;</span>)
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Mean-profile theta = {result.values[&#x27;theta&#x27;]:.2f} deg&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Pore width = </span>{pore.width_nm:<span class="syntax-string">.3f</span>}<span class="syntax-string"> nm</span><span class="syntax-string">&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Trajectory = </span>{first_ps:<span class="syntax-string">g</span>}<span class="syntax-string"> to </span>{last_ps:<span class="syntax-string">g</span>}<span class="syntax-string"> ps</span><span class="syntax-string">&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Averaging window = </span>{average_start:<span class="syntax-string">g</span>}<span class="syntax-string"> to </span>{average_end:<span class="syntax-string">g</span>}<span class="syntax-string"> ps</span><span class="syntax-string">&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Blocks plotted = </span>{<span class="syntax-builtin">len</span>(angles)}<span class="syntax-string">&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Full blocks inside averaging window = </span>{np.count_nonzero(included)}<span class="syntax-string">&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Mean-profile theta = </span>{result.values[<span class="syntax-string">&#x27;theta&#x27;</span>]:<span class="syntax-string">.2f</span>}<span class="syntax-string"> deg</span><span class="syntax-string">&quot;</span>)
     <span class="syntax-keyword">if</span> np.count_nonzero(included) &gt;= <span class="syntax-number">2</span>:
-        <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Block SD inside window = {np.std(angles[included], ddof=1):.2f} deg&quot;</span>)
-    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;Fit flags = {result.problems()}&quot;</span>)
+        <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Block SD inside window = </span>{np.std(angles[included], ddof=<span class="syntax-number">1</span>):<span class="syntax-string">.2f</span>}<span class="syntax-string"> deg</span><span class="syntax-string">&quot;</span>)
+    <span class="syntax-builtin">print</span>(<span class="syntax-string">f&quot;</span><span class="syntax-string">Fit flags = </span>{result.problems()}<span class="syntax-string">&quot;</span>)
 
     profiles.save(prefix.with_name(prefix.name + <span class="syntax-string">&quot;-blocks.npz&quot;</span>))
     average_profile.save(prefix.with_name(prefix.name + <span class="syntax-string">&quot;-average.npz&quot;</span>))

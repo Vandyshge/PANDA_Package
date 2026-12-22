@@ -1,5 +1,5 @@
 {
-  "commit": "6ea61e5e2774f02415755e89c706a3ba1b3c965e",
+  "commit": "b2bfceb6715bdabbca33773a8b0da3caaa29f541",
   "symbols": {
     "panda_md.SlitPore": {
       "name": "panda_md.SlitPore",
@@ -215,7 +215,7 @@
           "description": "The parameter names optimized by default for this shape."
         },
         "profile": {
-          "signature": "profile(\n    coordinate: _typing._array_like._Buffer | _SupportsArray[dtype[Any]] | _NestedSequence[_SupportsArray[dtype[Any]]] | complex | bytes | str | _NestedSequence[complex | bytes | str],\n    **user_values: float,\n) -> NDArray[float64]",
+          "signature": "profile(coordinate: ArrayLike, **user_values: float) -> NDArray[float64]",
           "description": "Model ρ/ρ_bulk in the frame of reference of the shape formula."
         },
         "is_feasible": {
@@ -463,6 +463,11 @@
         }
       }
     },
+    "panda_md.phase_field_profile": {
+      "name": "panda_md.phase_field_profile",
+      "source": "src/panda_md/trajectory/phase_field.py#L48",
+      "signature": "phase_field_profile(\n    fields: str | pathlib.Path | Sequence[str | pathlib.Path],\n    *,\n    bulk_density_kg_m3: float,\n    start: float | str = 0.0,\n    stop: float | str | None = None,\n    block: float | str | None = None,\n    stride: int = 1,\n    orientation: core.enums.Orientation | str = Orientation.AUTO,\n) -> tuple[pores.slit.pore.SlitPore, core.profile.ProfileSet]"
+    },
     "panda_md.load_trajectory": {
       "name": "panda_md.load_trajectory",
       "source": "src/panda_md/trajectory/reader.py#L107",
@@ -523,7 +528,7 @@
     },
     "panda_md.density_profile": {
       "name": "panda_md.density_profile",
-      "source": "src/panda_md/trajectory/density.py#L47",
+      "source": "src/panda_md/trajectory/density.py#L28",
       "signature": "density_profile(\n    trajectory: core.trajectory.Trajectory,\n    pore: core.pore.Pore,\n    select: str | Sequence[int],\n    *,\n    centering: core.enums.ProfileCentering | str | None = None,\n    bins: int = 200,\n    bin_width_nm: float | None = None,\n    start: float | str = 0.0,\n    stop: float | str | None = None,\n    block: float | str | None = None,\n    stride: int = 1,\n    pore_center_nm: float | None = None,\n    orientation: core.enums.Orientation | str = Orientation.AUTO,\n    per: core.enums.ParticleGrouping | str = ParticleGrouping.ATOM,\n) -> core.profile.ProfileSet"
     },
     "panda_md.DensityProfile": {

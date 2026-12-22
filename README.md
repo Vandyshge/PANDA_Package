@@ -8,7 +8,7 @@
 
 PANDA (Predicting Angle from Nanoscale Density Analysis) estimates contact angles and compares interface shapes of confined liquids by fitting analytical models to one-dimensional density profiles from molecular simulations.
 
-**[Read the documentation](https://vandyshge.github.io/PANDA_Package/)** · **[Python package source](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_2.0)** · **[How to cite PANDA](https://vandyshge.github.io/PANDA_Package/citation.html)**
+**[Read the documentation](https://vandyshge.github.io/PANDA_Package/)** · **[Python package source](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package)** · **[How to cite PANDA](https://vandyshge.github.io/PANDA_Package/citation.html)**
 
 ## Start here
 
@@ -17,6 +17,7 @@ PANDA (Predicting Angle from Nanoscale Density Analysis) estimates contact angle
 | Install PANDA and its optional dependencies | [Installation](https://vandyshge.github.io/PANDA_Package/installation.html) |
 | Recover a known angle from a synthetic slit-pore profile | [Quick start](https://vandyshge.github.io/PANDA_Package/quickstart.html) |
 | Analyze a molecular-dynamics trajectory | [GROMACS](https://vandyshge.github.io/PANDA_Package/trajectory-gromacs.html) · [LAMMPS](https://vandyshge.github.io/PANDA_Package/trajectory-lammps.html) |
+| Reduce grid-based simulation output | [JPhaseField snapshots](https://vandyshge.github.io/PANDA_Package/phase-field.html) |
 | Choose a pore geometry or interface shape | [Pores and shapes](https://vandyshge.github.io/PANDA_Package/geometries.html) · [3D shape gallery](https://vandyshge.github.io/PANDA_Package/shape-gallery.html) |
 | Fit a saved density profile and interpret the result | [Fitting](https://vandyshge.github.io/PANDA_Package/fitting.html) · [Angle recovery](https://vandyshge.github.io/PANDA_Package/validation.html) |
 | Look up functions or commands | [Python API](https://vandyshge.github.io/PANDA_Package/api.html) · [Command line](https://vandyshge.github.io/PANDA_Package/cli.html) |
@@ -34,7 +35,7 @@ Both scripts analyze the same 201 synthetic frames in different file formats. Th
 
 ## Repository scope
 
-This repository publishes the documentation site and its example data. The Python implementation and its installation requirements are in [PANDA_2.0](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_2.0). The documentation targets the 0.1.0 alpha API. See the [citation page](https://vandyshge.github.io/PANDA_Package/citation.html) for the original method and related publications.
+This repository publishes the documentation site and its example data. The Python implementation and its installation requirements are in [PANDA_Package](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package). The documentation targets the 0.1.3 API. See the [citation page](https://vandyshge.github.io/PANDA_Package/citation.html) for the original method and related publications.
 
 ## Repository layout
 

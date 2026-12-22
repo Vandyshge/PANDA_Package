@@ -31,6 +31,7 @@ API_GROUPS = (
     )),
     ("data", "Profiles and trajectories", "Load simulation files or arrays, then compute, store, or inspect densities.",
      "trajectories.html", "Trajectory guide", (
+        ("panda_md.phase_field_profile", "Read JPhaseField mass-density snapshots and build slit-pore density profiles.", ""),
         ("panda_md.load_trajectory", "Open a topology and one or more trajectory files through MDAnalysis. Requires the md extra. Additional options go to MDAnalysis.Universe.", ""),
         ("panda_md.ArrayTrajectory", "In-memory trajectory. Supply particle positions and box lengths in nm, and frame times in ps.",
          "select times_ps frame_indices frames"),
@@ -227,7 +228,7 @@ def reference_pages(section, repository):
         pages.append(("Python API", page_slug, title, lead, content))
     body = section("Reference by topic", table(("Topic", "Description"), rows)) + section(
         "Version and imports",
-        f'<p>Signatures are generated from PANDA 0.1.0 alpha at commit '
+        f'<p>Signatures are generated from PANDA 0.1.3 at commit '
         f'<a href="{repository}/tree/{commit}"><code>{commit[:7]}</code></a>. '
         'Most entries can be imported from <code>panda_md</code>. Plotting helpers are in '
         '<code>panda_md.plotting</code>. Definition links may require access to the package repository.</p>',

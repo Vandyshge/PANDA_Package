@@ -1,8 +1,8 @@
 pore,shape,has_profile,has_surface_terms
-slit,doughnut,1,0
+slit,doughnut,1,1
 slit,droplet,1,1
 slit,layer,1,1
-slit,perforation,1,0
+slit,perforation,1,1
 slit,roll,1,1
 slit,worm,1,1
 triangle,capsule_w3c0,1,1
@@ -34,5 +34,6 @@ square,filament_w4c3,1,1
 square,filament_w3c2,1,1
 square,filament_w2c0_opp,1,1
 square,filament_w2c1,1,1
+square,filament_w2c0,1,1
 square,perforation,1,1
 cylinder,capsule,1,1
