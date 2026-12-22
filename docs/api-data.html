@@ -6,7 +6,7 @@
 <meta name="description" content="Load simulation files or arrays, then compute, store, or inspect densities.">
 <title>Profiles and trajectories · PANDA Documentation</title>
 <link rel="stylesheet" href="panda-theme.css?v=0d0c918088">
-<script src="search-index.js?v=873d1de4b9" defer></script><script src="site.js?v=f00358a2fb" defer></script>
+<script src="search-index.js?v=15be4719f1" defer></script><script src="site.js?v=f00358a2fb" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
     block: float | str | None = None,
     stride: int = 1,
     orientation: core.enums.Orientation | str = Orientation.AUTO,
-) -&gt; tuple[pores.slit.pore.SlitPore, core.profile.ProfileSet]</code></pre><p>Build slit-pore profiles from mass-density snapshots.</p><p class="api-source"><a href="https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package/blob/b2bfceb6715bdabbca33773a8b0da3caaa29f541/src/panda_md/trajectory/phase_field.py#L48">View definition ↗</a></p></section><section class="api-symbol"><h2 id="load_trajectory">load_trajectory</h2><p class="api-path"><code>panda_md.load_trajectory</code></p><pre class="api-signature"><code>load_trajectory(
+) -&gt; tuple[pores.slit.pore.SlitPore, core.profile.ProfileSet]</code></pre><p>Read JPhaseField mass-density snapshots and build slit-pore density profiles.</p><p class="api-source"><a href="https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package/blob/b2bfceb6715bdabbca33773a8b0da3caaa29f541/src/panda_md/trajectory/phase_field.py#L48">View definition ↗</a></p></section><section class="api-symbol"><h2 id="load_trajectory">load_trajectory</h2><p class="api-path"><code>panda_md.load_trajectory</code></p><pre class="api-signature"><code>load_trajectory(
     topology: str | pathlib.Path,
     *trajectory_files: str | pathlib.Path,
     **options: object,

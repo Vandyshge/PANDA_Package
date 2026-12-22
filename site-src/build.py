@@ -23,7 +23,7 @@ POLYGON = "https://vandyshge.github.io/PANDA_Polygon/"
 PAGES = []
 SUBPAGES = {
     "geometries": ("shape-gallery", "triangle-example"),
-    "trajectories": ("trajectory-gromacs", "trajectory-lammps", "trajectory-averaging", "block-example"),
+    "trajectories": ("trajectory-gromacs", "trajectory-lammps", "trajectory-averaging", "block-example", "phase-field"),
     "fitting": ("validation", "plotting-examples"),
 }
 
@@ -205,7 +205,7 @@ page("Start here", "index", "Overview", "", f"""
 <a class="card" href="cli.html"><h3>Use the command line →</h3><p>Run the same workflow with shell commands or a TOML file.</p></a>
 </div>""") + section("What PANDA supports", f"""
 <p>The name stands for Predicting Angle from Nanoscale Density Analysis. The library covers slit, triangular, square, and cylindrical pores. The <a href="geometries.html">shape catalog</a> identifies which models can fit density and which supply surface terms for stability diagrams.</p>
-<p>This manual covers <a href="https://pypi.org/project/panda-md/0.1.3/">panda-md 0.1.3</a>.</p>
+<p><a href="phase-field.html">Read JPhaseField density snapshots</a> or use the trajectory and saved-profile workflows. This manual covers <a href="https://pypi.org/project/panda-md/0.1.3/">panda-md 0.1.3</a>.</p>
 <p>Explore the related <a href="{POLYGON}">PANDA Polygon</a> geometry models and the <a href="{DYNAMIC}">PANDA Dynamic</a> two-angle method.</p>"""))
 
 CREATE_ENV = code("cd PANDA_Package\npython -m venv .venv")
@@ -304,6 +304,23 @@ page("User guide", "trajectories", "From a trajectory",
 <li id="full-trajectory-and-averaging-window"><a id="plot-trajectory-diagnostics" href="trajectory-averaging.html">Full trajectory and averaging window</a> · profile, density map, and angle history.</li>
 <li id="run-the-block-analysis-on-example-data"><a href="block-example.html">Fit saved blocks</a> · reuse existing density profiles.</li>
 </ul>"""))
+
+page("User guide", "phase-field", "From JPhaseField snapshots",
+     "Reduce slit-pore mass-density fields to a PANDA ProfileSet and fit the block mean.",
+     section("Snapshot format", '''
+<p>Provide one headerless little-endian float32 density file per frame, in kg m⁻³, with x varying fastest. Place a <code>case.toml</code> beside each file with <code>shape_xyz</code>, <code>h_um</code> and <code>time_ms</code>. Use the same component and uniform grid in each frame. The z axis is normal to the plates.</p>
+''' + code('shape_xyz = [80, 40, 60]\nh_um = 0.1\ntime_ms = 0.0', "toml")) +
+     section("Make and fit a profile", code('''from panda_md import phase_field_profile
+
+pore, profiles = phase_field_profile(
+    ["step000/density.raw", "step001/density.raw"],
+    bulk_density_kg_m3=997.0,
+)
+profile = profiles.mean()
+result = pore.interface("roll").fit(profile, density_bulk_per_nm3=1.0)
+print(result.summary())''', "python") + '''
+<p>List snapshots in increasing time order. Replace the assumed bulk density and shape with values appropriate to your system. PANDA divides each plane-average mass density by the supplied bulk mass density. Use <code>density_bulk_per_nm3=1.0</code> when fitting this already normalized profile. Optional <code>start</code>, <code>stop</code>, <code>block</code> and <code>stride</code> select and group snapshots. A single input file also works.</p>
+<p>The CLI accepts the same files through <code>phase_field</code> in its TOML input. <a href="cli.html">See the command-line guide</a>.</p>'''))
 
 page("User guide", "trajectory-gromacs", "GROMACS",
      "Read a GRO or TPR topology and an XTC trajectory.",

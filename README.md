@@ -17,6 +17,7 @@ PANDA (Predicting Angle from Nanoscale Density Analysis) estimates contact angle
 | Install PANDA and its optional dependencies | [Installation](https://vandyshge.github.io/PANDA_Package/installation.html) |
 | Recover a known angle from a synthetic slit-pore profile | [Quick start](https://vandyshge.github.io/PANDA_Package/quickstart.html) |
 | Analyze a molecular-dynamics trajectory | [GROMACS](https://vandyshge.github.io/PANDA_Package/trajectory-gromacs.html) · [LAMMPS](https://vandyshge.github.io/PANDA_Package/trajectory-lammps.html) |
+| Reduce grid-based simulation output | [JPhaseField snapshots](https://vandyshge.github.io/PANDA_Package/phase-field.html) |
 | Choose a pore geometry or interface shape | [Pores and shapes](https://vandyshge.github.io/PANDA_Package/geometries.html) · [3D shape gallery](https://vandyshge.github.io/PANDA_Package/shape-gallery.html) |
 | Fit a saved density profile and interpret the result | [Fitting](https://vandyshge.github.io/PANDA_Package/fitting.html) · [Angle recovery](https://vandyshge.github.io/PANDA_Package/validation.html) |
 | Look up functions or commands | [Python API](https://vandyshge.github.io/PANDA_Package/api.html) · [Command line](https://vandyshge.github.io/PANDA_Package/cli.html) |
