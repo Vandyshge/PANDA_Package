@@ -16,13 +16,12 @@ from pathlib import Path
 from api_reference import reference_pages
 
 ROOT = Path(__file__).resolve().parent
-PACKAGE = "https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package"
+PACKAGE = "https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD"
 THEME_VERSION = sha256((ROOT / "panda-theme.css").read_bytes()).hexdigest()[:10]
 DYNAMIC = "https://vandyshge.github.io/PANDA_Dynamic/"
-POLYGON = "https://vandyshge.github.io/PANDA_Polygon/"
 PAGES = []
 SUBPAGES = {
-    "geometries": ("shape-gallery", "triangle-example"),
+    "geometries": ("shape-gallery",),
     "trajectories": ("trajectory-gromacs", "trajectory-lammps", "trajectory-averaging", "block-example", "phase-field"),
     "fitting": ("validation", "plotting-examples"),
 }
@@ -127,22 +126,6 @@ residual_ax.set(xlabel="Reduced coordinate, z/H", ylabel="Data − fit")
 fig.savefig("roll-fit.png", dpi=150)
 plt.show()"""
 
-TRIANGLE_EXAMPLE = """from panda_md import TrianglePore, synthetic_profile
-
-pore = TrianglePore(side_nm=6, length_nm=12, layer_width_nm=6)
-filament = pore.interface("filament_w3c0")
-truth = {"theta": 150.0, "delta": 0.02, "phi": 0.5}
-profile = synthetic_profile(
-    filament, truth, density_bulk_per_nm3=30, noise_std=0.005, seed=0
-)
-result = filament.fit(profile, density_bulk_per_nm3=30)
-print(f"Input theta = {truth['theta']:.2f} deg")
-print(f"Fit theta = {result.values['theta']:.2f} deg")
-print(f"Flags: {result.problems()}")"""
-
-TRIANGLE_OUTPUT = """Input theta = 150.00 deg
-Fit theta = 149.83 deg
-Flags: ()"""
 
 SAVED_FIT = """from panda_md import DensityProfile, SlitPore
 
@@ -180,13 +163,6 @@ BLOCK_OUTPUT = """slit/roll  regime: non_wetting  loss: 0.0008747
 Block SD = 0.273 deg
 Block mean = 119.992 deg"""
 
-TRIANGLE_PLOT = """import matplotlib.pyplot as plt
-from panda_md.plotting import plot_fit
-
-ax = plot_fit(result)
-ax.set_xlabel("Reduced coordinate, z/a")
-ax.figure.savefig("triangle-fit.png", dpi=150)
-plt.show()"""
 
 LANDING_PLOT_VERSION = sha256((ROOT / "profile-light.png").read_bytes()).hexdigest()[:10]
 page("Start here", "index", "Overview", "", f"""
@@ -204,23 +180,23 @@ page("Start here", "index", "Overview", "", f"""
 <a class="card" href="trajectories.html"><h3>Analyze a trajectory →</h3><p>Load simulation frames, compute density, and fit blocks.</p></a>
 <a class="card" href="cli.html"><h3>Use the command line →</h3><p>Run the same workflow with shell commands or a TOML file.</p></a>
 </div>""") + section("What PANDA supports", f"""
-<p>The name stands for Predicting Angle from Nanoscale Density Analysis. The library covers slit, triangular, square, and cylindrical pores. The <a href="geometries.html">shape catalog</a> identifies which models can fit density and which supply surface terms for stability diagrams.</p>
-<p><a href="phase-field.html">Read JPhaseField density snapshots</a> or use the trajectory and saved-profile workflows. This manual covers <a href="https://pypi.org/project/panda-md/0.1.3/">panda-md 0.1.3</a>.</p>
-<p>Explore the related <a href="{POLYGON}">PANDA Polygon</a> geometry models and the <a href="{DYNAMIC}">PANDA Dynamic</a> two-angle method.</p>"""))
+<p>The name stands for Predicting Angle from Nanoscale Density Analysis. The library covers slit and cylindrical pores. The <a href="geometries.html">shape catalog</a> identifies which models can fit density and which supply surface terms for stability diagrams.</p>
+<p><a href="phase-field.html">Read JPhaseField density snapshots</a> or use the trajectory and saved-profile workflows. This manual covers <a href="https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD/archive/512cfe5192f4b13b1a82e13e050fe3badf736a18.zip">panda-md 0.1.4</a>.</p>
+<p>Explore the related <a href="{DYNAMIC}">PANDA Dynamic</a> two-angle method.</p>"""))
 
-CREATE_ENV = code("cd PANDA_Package\npython -m venv .venv")
+CREATE_ENV = code("cd PANDA_MD\ngit checkout 512cfe5192f4b13b1a82e13e050fe3badf736a18\npython -m venv .venv")
 page("Start here", "installation", "Installation",
      "The package is named panda-md, the Python module is panda_md, and the shell command is panda.",
-     section("Install from PyPI", code("python -m pip install panda-md==0.1.3")) +
+     section("Install the article version", code("python -m pip install https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD/archive/512cfe5192f4b13b1a82e13e050fe3badf736a18.zip")) +
      section("Install from source", f"""
-<p>Use Python 3.10 or newer. Use the release tag <code>v0.1.3</code> to match the examples on this site.</p>
-{code(f'git clone --branch v0.1.3 {PACKAGE}.git')}
+<p>Use Python 3.10 or newer. The commands below select the revision used for the article.</p>
+{code(f'git clone {PACKAGE}.git')}
 {CREATE_ENV}
 <p>Activate the environment with <code>source .venv/bin/activate</code> on macOS or Linux, or <code>.venv\\Scripts\\Activate.ps1</code> in PowerShell.</p>
 {code('python -m pip install .')}
 """) + section("Optional dependencies", """
 <p>Install the <code>md</code> extra for trajectory input and <code>plot</code> for Matplotlib figures.</p>
-""" + code('python -m pip install "panda-md[md,plot]==0.1.3"')) + section("Check the installation",
+""" + code('python -m pip install ".[md,plot]"')) + section("Check the installation",
     code('import panda_md\n\nprint("PANDA import OK")', "python") +
     output("PANDA import OK") +
     '<p>Run <code>panda --help</code> in a shell to list the available commands.</p>'))
@@ -246,50 +222,29 @@ page("User guide", "geometries", "Pores and shapes",
      section("Set up a pore", """
 <div class="pore-grid">
 <figure><img src="pore-slit.png" width="360" height="230" alt="Two parallel walls separated by H"><figcaption><strong>Slit</strong><code>SlitPore</code><span>Wall-to-wall width <i>H</i></span></figcaption></figure>
-<figure><img src="pore-triangle.png" width="360" height="230" alt="Equilateral triangular cross-section with side a"><figcaption><strong>Triangle</strong><code>TrianglePore</code><span>Side length <i>a</i></span></figcaption></figure>
-<figure><img src="pore-square.png" width="360" height="230" alt="Square cross-section with side a"><figcaption><strong>Square</strong><code>SquarePore</code><span>Side length <i>a</i></span></figcaption></figure>
 <figure><img src="pore-cylinder.png" width="360" height="230" alt="Circular cross-section with diameter D"><figcaption><strong>Cylinder</strong><code>CylinderPore</code><span>Tube diameter <i>D</i></span></figcaption></figure>
 </div>
 <p>Choose a pore to open its <a href="shape-gallery.html">3D shape gallery</a>.</p>
-<p><code>pore.interface("roll")</code> selects an analytical model for the slit. Polygon names encode the number of walls touched (<code>w</code>) and corners occupied (<code>c</code>).</p>
+<p><code>pore.interface("roll")</code> selects an analytical model for the slit.</p>
 """) + section("Shape catalog", """
 <p>{{shape-summary}} Check the individual angle and volume-fraction limits before fitting.</p>
 <form class="filters">
-<label>Pore <select name="pore"><option value="">All pores</option><option value="slit">Slit</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="cylinder">Cylinder</option></select></label>
+<label>Pore <select name="pore"><option value="">All pores</option><option value="slit">Slit</option><option value="cylinder">Cylinder</option></select></label>
 <label>Operation <select name="operation"><option value="">All operations</option><option value="profile">Density profile</option><option value="surface">Surface terms</option></select></label>
 <output aria-live="polite"></output></form>
 <div class="table"><table><thead><tr><th>Pore</th><th>Shape</th><th>Density profile</th><th>Surface terms</th></tr></thead><tbody>{{shapes}}</tbody></table></div>
-<p>Run <code>panda shapes --pore triangle</code> to see the installed version’s models, parameter bounds, and regimes.</p>
-<p>In a square pore, <code>filament_w2c0_opp</code> touches opposite walls and supports both density fitting and stability diagrams.
-The square <code>filament_w2c0</code> touches adjacent walls and leaves their shared corner dry. It supports density fitting and stability diagrams.
-The slit <code>doughnut</code> and <code>perforation</code> both supply surface terms for stability diagrams.
-In a triangular pore, <code>droplet_w3c0</code> supplies surface terms for stability diagrams.</p>
+<p>Run <code>panda shapes --pore slit</code> to see the installed version’s models, parameter bounds, and regimes.</p>
 """) + section("Limits of the models", """
-<p>Slit and cylindrical contact-angle models cover the non-wetting side of 90°. Some polygon models have narrower domains. Models such as a flat <code>layer</code> have no contact-angle parameter. Check <code>model.is_feasible(...)</code> and <code>model.phi_limits(...)</code> for the specific shape.</p>""") +
-     section("Examples", '<p id="fit-a-triangular-filament"><a href="triangle-example.html">Fit a triangular filament</a></p>'))
+<p>Slit and cylindrical contact-angle models cover the non-wetting side of 90°. Models such as a flat <code>layer</code> have no contact-angle parameter. Check <code>model.is_feasible(...)</code> and <code>model.phi_limits(...)</code> for the specific shape.</p>"""))
 
 page("User guide", "shape-gallery", "3D shape gallery",
-     "Explore interface morphologies in slit, triangular, square, and cylindrical pores.",
+     "Explore interface morphologies in slit and cylindrical pores.",
      '<p><a href="geometries.html#shape-catalog">Check the package capabilities</a> for density fitting and surface terms. '
      '“Geometry preview” marks a standalone reconstruction.</p>'
      '<p>Graphite marks the solid walls, dark brown the wetting phase, and blue the non-wetting phase. '
      'The contact angle is measured through the blue phase. The volume fraction refers to the full pore, including for cutaway views.</p>'
-     '<p>For polygonal pores, <code>w</code> counts walls touched and <code>c</code> counts corners occupied by the blue phase. '
-     'In a square pore, <code>filament_w2c0</code> touches adjacent walls and '
-     '<code>filament_w2c0_opp</code> touches opposite walls.</p>'
      '{{gallery}}')
 
-page("User guide", "triangle-example", "Triangular filament",
-     "Recover the angle from a synthetic density profile in a triangular pore.",
-     section("Fit a triangular filament", """
-<p>This example fits a synthetic <code>filament_w3c0</code> profile. The filament touches three walls and occupies zero corners.</p>
-""" + code(TRIANGLE_EXAMPLE, "python") + output(TRIANGLE_OUTPUT) +
-     "<p>With the <code>plot</code> extra, draw the fitted curve over the synthetic data.</p>" +
-     code(TRIANGLE_PLOT, "python") + figure(
-         "triangle-fit.png",
-         "Analytical fit overlaid on a synthetic triangular filament density profile",
-         'Archived synthetic fit for a triangular pore. <a href="triangle-profile.csv" download>Download CSV</a> · <a href="triangle-fit.png" download>Download PNG</a>.'
-     )))
 
 page("User guide", "trajectories", "From a trajectory",
      "Read a GROMACS or LAMMPS trajectory, inspect the contact angle across the full run, and fit a selected averaging window.",
@@ -513,20 +468,14 @@ def gallery():
         registered = {(row["pore"], row["shape"]) for row in csv.DictReader(source)}
     assets = ROOT.parent / "docs" / "models"
     items = json.loads((assets / "catalog.json").read_text(encoding="utf-8"))
-    api_names = {
-        ("triangle", "filament_w0c0_straight"): "filament_w0c0_triangle",
-        ("square", "filament_w0c0_straight"): "filament_w0c0_square",
-        ("square", "perforation_w4c4"): "perforation",
-    }
     groups = []
-    for pore in ("slit", "triangle", "square", "cylinder"):
+    for pore in ("slit", "cylinder"):
         cards = []
         for item in items:
             if item["pore"] != pore:
                 continue
             source_name = item["shape"]
             display_name = item.get("display_name", source_name)
-            display_name = api_names.get((pore, display_name), display_name)
             name = escape(display_name)
             base = f"models/{pore}/{escape(source_name)}"
             theta = item["theta_deg"]
@@ -675,7 +624,7 @@ def build(output):
         if slug == "geometries":
             summary, table = shape_rows()
             body = body.replace("{{shapes}}", table).replace("{{shape-summary}}", summary)
-            for pore in ("slit", "triangle", "square", "cylinder"):
+            for pore in ("slit", "cylinder"):
                 body = body.replace(f'<strong>{pore.title()}</strong>',
                                     f'<strong><a href="shape-gallery.html#{pore}">{pore.title()}</a></strong>')
         if slug == "shape-gallery":
@@ -701,12 +650,12 @@ def build(output):
     (output / ".nojekyll").touch()
     for filename in (
         "panda-theme.css", "site.js", "panda-logo.png", "profile-light.png", "roll-profile.csv",
-        "roll-fit-residuals.png", "triangle-fit.png", "triangle-profile.csv",
+        "roll-fit-residuals.png",
         "density.csv", "synthetic-roll-blocks.npz", "synthetic-block-angles.csv",
         "synthetic-block-angles.png", "roll-validation.png",
         "validation-roll-noise.csv", "validation-roll-angle.csv",
         "md-trajectory-examples.zip", "md-trajectory-diagnostics.png",
-        "pore-slit.png", "pore-triangle.png", "pore-square.png", "pore-cylinder.png",
+        "pore-slit.png", "pore-cylinder.png",
         "plotting_examples.py", "scientific.mplstyle",
         *(f"plot-example-{key}.png" for _, key, _, _ in PLOT_EXAMPLES),
     ):

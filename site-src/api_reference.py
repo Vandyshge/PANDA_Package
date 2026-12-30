@@ -11,10 +11,6 @@ API_GROUPS = (
      "geometries.html", "Pores and shapes guide", (
         ("panda_md.SlitPore", "Parallel walls separated by width_nm. The characteristic size is the wall-to-wall gap.",
          "from_trajectory shape_names interface characteristic_size_nm volume_nm3"),
-        ("panda_md.TrianglePore", "Equilateral triangular channel. The characteristic size is side_nm.",
-         "shape_names interface characteristic_size_nm volume_nm3"),
-        ("panda_md.SquarePore", "Square channel. The characteristic size is side_nm.",
-         "shape_names interface characteristic_size_nm volume_nm3"),
         ("panda_md.CylinderPore", "Circular channel. The characteristic size is diameter_nm.",
          "from_trajectory shape_names interface characteristic_size_nm volume_nm3"),
         ("panda_md.InterfaceModel", "A named interface bound to a pore. Construct it with pore.interface(shape_name). Supply theta in degrees, delta and shift in reduced pore units, and phi as a fraction.",
@@ -228,7 +224,7 @@ def reference_pages(section, repository):
         pages.append(("Python API", page_slug, title, lead, content))
     body = section("Reference by topic", table(("Topic", "Description"), rows)) + section(
         "Version and imports",
-        f'<p>Signatures are generated from PANDA 0.1.3 at commit '
+        f'<p>Signatures are generated from PANDA 0.1.4 at commit '
         f'<a href="{repository}/tree/{commit}"><code>{commit[:7]}</code></a>. '
         'Most entries can be imported from <code>panda_md</code>. Plotting helpers are in '
         '<code>panda_md.plotting</code>. Definition links may require access to the package repository.</p>',

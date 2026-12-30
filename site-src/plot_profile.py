@@ -51,12 +51,6 @@ residual_ax.set(xlim=(-0.5, 0.5), xlabel="$z/H$", ylabel="Data − fit")
 roll_fig.savefig(root / "roll-fit-residuals.png", dpi=180)
 plt.close(roll_fig)
 
-triangle = np.genfromtxt(root / "triangle-profile.csv", delimiter=",", names=True)
-triangle_fig, triangle_ax = plt.subplots(figsize=(6.5, 3.6), layout="constrained")
-fit_panel(triangle_ax, triangle, "z_over_a", 149.83, "upper right")
-triangle_ax.set_xlabel("$z/a$")
-triangle_fig.savefig(root / "triangle-fit.png", dpi=180)
-plt.close(triangle_fig)
 
 blocks = np.genfromtxt(root / "synthetic-block-angles.csv", delimiter=",", names=True)
 block_fig, block_ax = plt.subplots(figsize=(6.5, 3.3), layout="constrained")

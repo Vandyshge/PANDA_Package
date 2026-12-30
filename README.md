@@ -8,7 +8,9 @@
 
 PANDA (Predicting Angle from Nanoscale Density Analysis) estimates contact angles and compares interface shapes of confined liquids by fitting analytical models to one-dimensional density profiles from molecular simulations.
 
-**[Read the documentation](https://vandyshge.github.io/PANDA_Package/)** · **[Python package source](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package)** · **[How to cite PANDA](https://vandyshge.github.io/PANDA_Package/citation.html)**
+**[Read the documentation](https://vandyshge.github.io/PANDA_Package/)** · **[Python package source](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD)** · **[How to cite PANDA](https://vandyshge.github.io/PANDA_Package/citation.html)**
+
+The published site follows the package on main (slit and cylinder). Use dev with the full research package. Rebuild each branch from its matching package checkout. Only main serves GitHub Pages.
 
 ## Start here
 
@@ -35,7 +37,7 @@ Both scripts analyze the same 201 synthetic frames in different file formats. Th
 
 ## Repository scope
 
-This repository publishes the documentation site and its example data. The Python implementation and its installation requirements are in [PANDA_Package](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_Package). The documentation targets the 0.1.3 API. See the [citation page](https://vandyshge.github.io/PANDA_Package/citation.html) for the original method and related publications.
+This repository publishes the documentation site and its example data. The Python implementation and its installation requirements are in [PANDA_Package](https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD). The documentation targets the 0.1.4 API. See the [citation page](https://vandyshge.github.io/PANDA_Package/citation.html) for the original method and related publications.
 
 ## Repository layout
 

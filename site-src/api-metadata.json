@@ -1,5 +1,5 @@
 {
-  "commit": "b2bfceb6715bdabbca33773a8b0da3caaa29f541",
+  "commit": "512cfe5192f4b13b1a82e13e050fe3badf736a18",
   "symbols": {
     "panda_md.SlitPore": {
       "name": "panda_md.SlitPore",
@@ -50,97 +50,7 @@
         },
         "characteristic_size_nm": {
           "signature": "characteristic_size_nm() -> float",
-          "description": "Size to which the coordinate and δ are reduced: H for the slit, a for polygons."
-        },
-        "volume_nm3": {
-          "signature": "volume_nm3() -> float",
-          "description": "Pore volume relative to which φ is defined."
-        }
-      }
-    },
-    "panda_md.TrianglePore": {
-      "name": "panda_md.TrianglePore",
-      "source": "src/panda_md/pores/triangle/pore.py#L46",
-      "signature": "TrianglePore(\n    *,\n    normal_axis: core.enums.Axis = Axis.Z,\n    wall_selection: str | None = None,\n    side_nm: float,\n    length_nm: float,\n    layer_width_nm: float,\n) -> None",
-      "fields": [
-        [
-          "normal_axis",
-          "core.enums.Axis"
-        ],
-        [
-          "wall_selection",
-          "str | None"
-        ],
-        [
-          "side_nm",
-          "float"
-        ],
-        [
-          "length_nm",
-          "float"
-        ],
-        [
-          "layer_width_nm",
-          "float"
-        ]
-      ],
-      "members": {
-        "shape_names": {
-          "signature": "shape_names() -> tuple[str, ...]",
-          "description": ""
-        },
-        "interface": {
-          "signature": "interface(shape_name: str) -> InterfaceModel",
-          "description": ""
-        },
-        "characteristic_size_nm": {
-          "signature": "characteristic_size_nm() -> float",
-          "description": "Size to which the coordinate and δ are reduced: H for the slit, a for polygons."
-        },
-        "volume_nm3": {
-          "signature": "volume_nm3() -> float",
-          "description": "Pore volume relative to which φ is defined."
-        }
-      }
-    },
-    "panda_md.SquarePore": {
-      "name": "panda_md.SquarePore",
-      "source": "src/panda_md/pores/square/pore.py#L28",
-      "signature": "SquarePore(\n    *,\n    normal_axis: core.enums.Axis = Axis.Z,\n    wall_selection: str | None = None,\n    side_nm: float,\n    length_nm: float,\n    layer_width_nm: float,\n) -> None",
-      "fields": [
-        [
-          "normal_axis",
-          "core.enums.Axis"
-        ],
-        [
-          "wall_selection",
-          "str | None"
-        ],
-        [
-          "side_nm",
-          "float"
-        ],
-        [
-          "length_nm",
-          "float"
-        ],
-        [
-          "layer_width_nm",
-          "float"
-        ]
-      ],
-      "members": {
-        "shape_names": {
-          "signature": "shape_names() -> tuple[str, ...]",
-          "description": ""
-        },
-        "interface": {
-          "signature": "interface(shape_name: str) -> InterfaceModel",
-          "description": ""
-        },
-        "characteristic_size_nm": {
-          "signature": "characteristic_size_nm() -> float",
-          "description": "Size to which the coordinate and δ are reduced: H for the slit, a for polygons."
+          "description": "Size to which the coordinate and δ are reduced: H for the slit, D for cylinders."
         },
         "volume_nm3": {
           "signature": "volume_nm3() -> float",
@@ -197,7 +107,7 @@
         },
         "characteristic_size_nm": {
           "signature": "characteristic_size_nm() -> float",
-          "description": "Size to which the coordinate and δ are reduced: H for the slit, a for polygons."
+          "description": "Size to which the coordinate and δ are reduced: H for the slit, D for cylinders."
         },
         "volume_nm3": {
           "signature": "volume_nm3() -> float",
