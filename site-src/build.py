@@ -181,25 +181,23 @@ page("Start here", "index", "Overview", "", f"""
 <a class="card" href="cli.html"><h3>Use the command line →</h3><p>Run the same workflow with shell commands or a TOML file.</p></a>
 </div>""") + section("What PANDA supports", f"""
 <p>The name stands for Predicting Angle from Nanoscale Density Analysis. The library covers slit and cylindrical pores. The <a href="geometries.html">shape catalog</a> identifies which models can fit density and which supply surface terms for stability diagrams.</p>
-<p><a href="phase-field.html">Read JPhaseField density snapshots</a> or use the trajectory and saved-profile workflows. This manual covers <a href="https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD/archive/refs/tags/v0.1.4.zip">panda-md 0.1.4</a>.</p>
+<p><a href="phase-field.html">Read JPhaseField density snapshots</a> or use the trajectory and saved-profile workflows. This manual covers <a href="https://pypi.org/project/panda-md/0.1.4/">panda-md 0.1.4</a>.</p>
 <p>Explore the related <a href="{DYNAMIC}">PANDA Dynamic</a> two-angle method.</p>"""))
 
-CREATE_ENV = code("cd PANDA_MD\ngit checkout v0.1.4\npython -m venv .venv")
 page("Start here", "installation", "Installation",
-     "The package is named panda-md, the Python module is panda_md, and the shell command is panda.",
-     section("Install the article version", code("python -m pip install https://github.com/Ilya-Garanov-WorkingAcc/PANDA_MD/archive/refs/tags/v0.1.4.zip")) +
-     section("Install from source", f"""
-<p>Use Python 3.10 or newer. The commands below select the article release (v0.1.4).</p>
-{code(f'git clone {PACKAGE}.git')}
-{CREATE_ENV}
-<p>Activate the environment with <code>source .venv/bin/activate</code> on macOS or Linux, or <code>.venv\\Scripts\\Activate.ps1</code> in PowerShell.</p>
-{code('python -m pip install .')}
-""") + section("Optional dependencies", """
-<p>From the package source directory, install the <code>md</code> extra for trajectory input and <code>plot</code> for Matplotlib figures.</p>
-""" + code('python -m pip install ".[md,plot]"')) + section("Check the installation",
-    code('import panda_md\n\nprint("PANDA import OK")', "python") +
-    output("PANDA import OK") +
-    '<p>Run <code>panda --help</code> in a shell to list the available commands.</p>'))
+     "PANDA-MD requires Python 3.10 or later. Run the installation commands in a terminal.",
+     section("Install from PyPI", """
+<p>Install the <a href="https://pypi.org/project/panda-md/0.1.4/">release used in the article</a> for analytical models, fitting and the command-line interface.</p>
+""" + code("python -m pip install panda-md==0.1.4")) +
+     section("Trajectory analysis and plotting", """
+<p>For molecular trajectories and figures, use this command instead. The <code>md</code> extra installs MDAnalysis and <code>plot</code> installs Matplotlib.</p>
+""" + code('python -m pip install "panda-md[md,plot]==0.1.4"')) +
+     section("Check the installation", """
+<p>Run the following in Python. The import name is <code>panda_md</code>.</p>
+""" + code('import panda_md\n\nprint(panda_md.__version__)', "python") +
+    output("0.1.4") +
+    '<p>Run <code>python -m panda_md --help</code> in a terminal to list the available commands.</p>') +
+     section("Source code", f'<p>Browse the <a href="{PACKAGE}/tree/v0.1.4">source code</a> and <a href="{PACKAGE}/tree/v0.1.4/examples">examples</a> for this release on GitHub.</p>'))
 
 page("Start here", "quickstart", "Quick start",
      "Generate a noisy slit-pore roll profile with a known angle, then fit it with PANDA.",
